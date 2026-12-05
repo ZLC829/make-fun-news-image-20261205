@@ -179,3 +179,10 @@ Claims are attributed in the headline itself, not only in the small print.
   5 Dec, seven winners to Brazil (UEFA/FIFA).
 - NOT 5 Dec (top entries misdate these): KZN gales/hail were Friday
   4 Dec; Mauritania boat 1-2 Dec; Sydney 40C peak Friday.
+
+## Generated-illustration variant, 2026-12-05 afternoon
+- User asked to try AI-generated illustrations on the v2 base, news,
+  text and layout unchanged. 13 illustrations generated in this
+  session with the built-in image tool as three flat-vector sheets
+  (navy/gold/red, no text, no realistic faces), sliced into assets/.
+  render.py pastes them cover-cropped; entry.png 831,737 bytes.

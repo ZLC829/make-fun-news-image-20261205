@@ -58,10 +58,23 @@ class Canvas:
         self.d = ImageDraw.Draw(self.img)
 
     def scene_box(self, scene, x, y, w, h):
-        """Draw a scene clipped to its box so nothing spills into text."""
-        sub = Canvas(w, h)
-        SCENES[scene](sub, 0, 0, w, h)
-        self.img.paste(sub.img, (round(x * S), round(y * S)))
+        """Paste a generated illustration, cover-cropped to its box.
+
+        The 13 illustrations in assets/ were generated in this session
+        with the built-in image tool (flat vector style, no text) and
+        sliced from three sheets; they are embedded in the repository.
+        """
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "assets", scene + ".png")
+        src = Image.open(path).convert("RGB")
+        tw, th = round(w * S), round(h * S)
+        scale = max(tw / src.width, th / src.height)
+        src = src.resize((round(src.width * scale),
+                          round(src.height * scale)), Image.LANCZOS)
+        left = (src.width - tw) // 2
+        top = (src.height - th) // 2
+        src = src.crop((left, top, left + tw, top + th))
+        self.img.paste(src, (round(x * S), round(y * S)))
 
     def rect(self, x, y, w, h, fill, outline=None, width=1, radius=0):
         box = [x * S, y * S, (x + w) * S, (y + h) * S]
@@ -633,21 +646,19 @@ SCENES = {
 BIG = [
     ("mine", "REKO DIQ, PAKISTAN", "TODAY 5 DEC", RED,
      "Hostages seized at Reko Diq mine; rescue under way",
-     "Militants seized hostages, including foreigners, at Barrick's "
-     "camp early Saturday; 50+ dead claimed, unverified. WHY: a "
-     "flagship mine is a hostage scene.",
+     "Militants attacked Barrick's copper-gold camp early Saturday and "
+     "took hostages, including foreigners, the province confirmed. "
+     "Attackers claim 50+ dead; unverified.",
      "Reuters / Dawn"),
     ("ballot", "THE GAMBIA", "TODAY 5 DEC", TEAL,
      "Gambia votes today: Barrow seeks a third term",
      "1.146 million voters, seven candidates, polls 08:00-17:00 GMT, "
-     "marbles into drums. WHY: term limits tested a decade after "
-     "Jammeh fell; no result yet.",
+     "ballots cast as marbles into drums. No result yet at cut-off.",
      "Al Jazeera"),
     ("jet", "STRAIT OF HORMUZ", "REPORTED 5 DEC", RED,
      "US F-16 down near Hormuz; drone boat rescues pilot",
-     "Jet lost Friday off Oman; pilot ejected, rescued, in good "
-     "condition. WHY: cause unknown - hit or failure - as Hormuz "
-     "tensions rise.",
+     "Jet lost Friday off Oman; CENTCOM says the pilot ejected and is "
+     "in good condition. Cause unknown: hit or mechanical failure.",
      "CENTCOM / CNN / AP"),
 ]
 
@@ -661,12 +672,12 @@ SMALL = [
      "Truck burned 23:50 Friday in Jikeng tunnel; smoke trapped cars.",
      "CCTV / Reuters"),
     ("papua", "PAPUA, INDONESIA", "ONGOING", (180, 90, 20),
-     "Papua riots: 64 dead, 11,111 displaced",
-     "Police: 62 in Papua, 2 in Kendari; 1,900 extra police sent.",
+     "Papua riots: 62 dead, 11,111 displaced",
+     "Police toll Friday after a week of unrest; 1,900 extra police.",
      "AP / Indonesian police"),
     ("pylon", "UKRAINE", "TODAY 5 DEC", NAVY2,
      "All-day power cuts across most of Ukraine today",
-     "Hourly outages today; Zaporizhzhia plant on diesel after 28th blackout, repair truce proposed for today.",
+     "Ukrenergo orders hourly outages after grid attacks.",
      "Ukrenergo / UNN"),
     ("forum", "DOHA, QATAR", "TODAY 5 DEC", TEAL,
      "Doha Forum opens: 6,750 delegates, 126 countries",
@@ -697,7 +708,7 @@ SMALL = [
 NUMBERS = [
     ("1.146m", "Gambian voters today"),
     ("26", "Fujian tunnel dead"),
-    ("64", "Papua riot dead"),
+    ("62", "Papua riot dead"),
     ("$41.5k", "Bitcoin Saturday low"),
     ("6,750", "Doha Forum delegates"),
     ("65 yrs", "since last US military execution"),
@@ -737,10 +748,10 @@ AND_ALSO = [
      "fine, for keeping classified notes. AP, Fri"),
     ("US JOBS", "Payrolls fell 6,000 in November vs expected gain; "
      "unemployment 4.0%. BLS, Fri"),
-    ("NEW DELHI", "Putin and Modi signed a raft of pacts Friday, "
-     "promised uninterrupted oil, $100bn trade target by 2030. Reuters"),
-    ("BEIRUT", "Grenade and gunfire wounded 3 soldiers Thu night amid "
-     "Hezbollah protests; army said Friday. Al Jazeera"),
+    ("DAVOS / PARIS", "Lagarde to chair World Economic Forum from Mar "
+     "2027; OECD lifts 2026 growth to 3.2%. Fri"),
+    ("MOSCOW", "Putin to skip Trump-hosted G20 in Florida 14-15 Dec; "
+     "Lavrov to lead delegation. Tass"),
     ("HORMUZ CLAIM", "IRGC says 3 tankers hit mines, 2 turned back; "
      "unverified, no ships named. Reuters"),
     ("MUMBAI", "India raised repo rate 50bp to 6% Friday to fight "
@@ -751,8 +762,8 @@ AND_ALSO = [
      "kingdom. RNZ, 5 Dec"),
     ("GENEVA CHESS", "Sindarov leads Gukesh 5.5-3.5 after drawn game 9 "
      "Fri; Saturday is a rest day. FIDE"),
-    ("EUROPE FOOTBALL", "Eight 2027 Women's World Cup play-off deciders "
-     "today; seven winners reach Brazil. UEFA"),
+    ("BRASILIA", "Court lets Discord livestreams resume for verified "
+     "adults only, heavy fines. AFP"),
 ]
 
 # rough continent outlines in a 500x210 box, (lon, lat) -> xy by hand
@@ -838,7 +849,7 @@ def render(path):
     c.text(18, 8, "THE WORLD IN ONE DAY", B(13), GOLD)
     c.text(16, 26, "SATURDAY 5 DECEMBER 2026", SER(41), (255, 255, 255))
     c.text(18, 74, "Gambia votes · hostages at Reko Diq · Riyadh missile downed · "
-           "Putin in Delhi  ·  checked to 05:00 UTC", R(12.5), (198, 214, 240))
+           "F-16 pilot rescued  ·  checked to 05:00 UTC", R(12.5), (198, 214, 240))
     c.rect(872, 14, 134, 68, RED, radius=7)
     c.text(939, 20, "31 STORIES", B(17), (255, 255, 255), anchor="ma")
     c.text(939, 44, "6 continents", B(12), (255, 220, 220), anchor="ma")
