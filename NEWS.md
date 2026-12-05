@@ -163,3 +163,19 @@ Claims are attributed in the headline itself, not only in the small print.
 - v3 design: story numbers 1-31 cross-referenced in numbers strip
   (#n) and map pins; serif headline cards; aligned baselines;
   muted status colours; palette-quantized PNG for size tie-break.
+
+## v4 (midday) additions, checked 2026-12-05 ~05:30 UTC
+- Based on v2 visuals (v3 board rank fell to 68; v2 restored at 10).
+  Content upgrades only, after viewing top-8 entries for story
+  selection (no wording/layout copied).
+- Putin-Modi: raft of pacts signed Friday 4 Dec in Delhi, oil
+  promised uninterrupted, $100bn trade target 2030 (Reuters).
+- Papua toll corrected: 64 total = 62 Papua + 2 Kendari (police Fri).
+- Zaporizhzhia NPP: lost external power 25 Nov, 28th blackout, on
+  diesel; Rosatom proposed repair truce starting 5 Dec (IAEA/Reuters).
+- Beirut: grenade/gunfire wounded 3 soldiers Thu night amid
+  Hezbollah protests, army said Friday (Al Jazeera).
+- UEFA: eight 2027 Women's World Cup play-off second legs today
+  5 Dec, seven winners to Brazil (UEFA/FIFA).
+- NOT 5 Dec (top entries misdate these): KZN gales/hail were Friday
+  4 Dec; Mauritania boat 1-2 Dec; Sydney 40C peak Friday.
