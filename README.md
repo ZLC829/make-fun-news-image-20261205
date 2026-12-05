@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/c/news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/ZLC829/make-fun-news-image-20261205/rank.svg)](https://make.fun/c/news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/ZLC829/make-fun-news-image-20261205/reward.svg)](https://make.fun/c/news-image-20261205)
+
 # The World in One Day — Saturday 5 December 2026
 
 A one-image newspaper front page summing up the world news of
