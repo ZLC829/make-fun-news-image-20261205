@@ -478,127 +478,277 @@ def scene_plane_pause(c, x, y, w, h):
     c.rect(sx + 3, sy - 12, 8, 24, (255, 255, 255))
 
 
+def sky(c, x, y, w, h, top, bottom):
+    steps = 24
+    for i in range(steps):
+        t = i / (steps - 1)
+        col = tuple(round(top[k] + (bottom[k] - top[k]) * t)
+                    for k in range(3))
+        c.rect(x, y + h * i / steps, w, h / steps + 1, col)
+
+
+def scene_mine(c, x, y, w, h):
+    sky(c, x, y, w, h, (250, 214, 170), (238, 178, 120))
+    c.poly([(x, y + h), (x + w * 0.30, y + h * 0.34), (x + w * 0.55, y + h)],
+           (168, 118, 84))
+    c.poly([(x + w * 0.42, y + h), (x + w * 0.72, y + h * 0.26),
+            (x + w, y + h)], (140, 96, 66))
+    # mine headframe and camp huts
+    hx = x + w * 0.62
+    c.line([(hx - 16, y + h * 0.86), (hx, y + h * 0.30)], (70, 52, 40), 3)
+    c.line([(hx + 16, y + h * 0.86), (hx, y + h * 0.30)], (70, 52, 40), 3)
+    c.line([(hx - 11, y + h * 0.62), (hx + 11, y + h * 0.62)], (70, 52, 40), 2)
+    c.ellipse(hx - 5, y + h * 0.24, 10, 10, (70, 52, 40))
+    for i, fx in enumerate((0.10, 0.24, 0.80)):
+        bx = x + w * fx
+        c.rect(bx, y + h * 0.72, w * 0.11, h * 0.16, (240, 236, 226))
+        c.poly([(bx - 2, y + h * 0.72), (bx + w * 0.055, y + h * 0.60),
+                (bx + w * 0.11 + 2, y + h * 0.72)], (120, 70, 50))
+    c.rect(x, y + h * 0.88, w, h * 0.12, (120, 84, 58))
+    c.text(x + w * 0.06, y + h * 0.10, "COPPER-GOLD MINE", B(10), (110, 70, 40))
+
+
+def scene_intercept(c, x, y, w, h):
+    sky(c, x, y, w, h, (24, 32, 64), (52, 64, 110))
+    for i in range(14):
+        c.ellipse(x + (i * 37) % int(w), y + (i * 13) % int(h * 0.5), 2, 2,
+                  (255, 255, 255))
+    # city skyline
+    for i, fx in enumerate((0.04, 0.16, 0.30, 0.46, 0.60, 0.74, 0.86)):
+        bh = h * (0.30 + (i % 3) * 0.09)
+        c.rect(x + w * fx, y + h - bh, w * 0.10, bh, (16, 22, 44))
+        for r in range(3):
+            c.rect(x + w * fx + 4, y + h - bh + 5 + r * 9, 4, 5,
+                   (250, 210, 110))
+    # incoming missile and intercept burst
+    c.line([(x + w * 0.10, y + h * 0.12), (x + w * 0.58, y + h * 0.40)],
+           (240, 160, 90), 3)
+    c.poly([(x + w * 0.58, y + h * 0.40), (x + w * 0.50, y + h * 0.34),
+            (x + w * 0.52, y + h * 0.46)], (240, 200, 160))
+    bx, by = x + w * 0.66, y + h * 0.34
+    for a in range(8):
+        ang = a * math.pi / 4
+        c.line([(bx, by), (bx + math.cos(ang) * 17, by + math.sin(ang) * 13)],
+               (250, 190, 60), 3)
+    c.ellipse(bx - 6, by - 5, 12, 10, (255, 240, 200))
+    c.line([(x + w * 0.92, y + h * 0.78), (bx, by)], (170, 210, 255), 2)
+
+
+def scene_pylon(c, x, y, w, h):
+    sky(c, x, y, w, h, (44, 52, 84), (86, 96, 130))
+    c.ellipse(x + w * 0.80, y + h * 0.10, 20, 20, (240, 240, 230))
+    px = x + w * 0.5
+    c.line([(px - 26, y + h * 0.96), (px - 6, y + h * 0.16)], (20, 24, 40), 3)
+    c.line([(px + 26, y + h * 0.96), (px + 6, y + h * 0.16)], (20, 24, 40), 3)
+    for fy, half in ((0.22, 44), (0.38, 36), (0.54, 28)):
+        c.line([(px - half, y + h * fy), (px + half, y + h * fy)],
+               (20, 24, 40), 3)
+    for fy in (0.34, 0.50, 0.66, 0.82):
+        c.line([(px - 20, y + h * fy), (px + 20, y + h * (fy + 0.12))],
+               (20, 24, 40), 2)
+        c.line([(px + 20, y + h * fy), (px - 20, y + h * (fy + 0.12))],
+               (20, 24, 40), 2)
+    # sagging wires, one cut with a spark
+    c.line([(x, y + h * 0.30), (px - 44, y + h * 0.22)], (20, 24, 40), 2)
+    c.line([(px + 44, y + h * 0.22), (x + w * 0.78, y + h * 0.34)],
+           (20, 24, 40), 2)
+    sx, sy = x + w * 0.82, y + h * 0.38
+    for a in range(6):
+        ang = a * math.pi / 3
+        c.line([(sx, sy), (sx + math.cos(ang) * 10, sy + math.sin(ang) * 8)],
+               (250, 200, 70), 2)
+    c.rect(x, y + h * 0.94, w, h * 0.06, (24, 28, 48))
+    for fx in (0.08, 0.86):
+        c.rect(x + w * fx, y + h * 0.74, w * 0.09, h * 0.20, (30, 36, 60))
+        c.rect(x + w * fx + 4, y + h * 0.79, 5, 6, (250, 210, 110))
+
+
+def scene_forum(c, x, y, w, h):
+    sky(c, x, y, w, h, (168, 214, 238), (226, 242, 250))
+    c.rect(x, y + h * 0.80, w, h * 0.20, (70, 140, 170))
+    # pyramid hotel on the bay
+    cx = x + w * 0.5
+    c.poly([(cx - w * 0.30, y + h * 0.82), (cx, y + h * 0.16),
+            (cx + w * 0.30, y + h * 0.82)], (240, 238, 230),
+           outline=(170, 170, 160), width=1)
+    for i in range(5):
+        fy = 0.34 + i * 0.10
+        half = w * 0.30 * (fy - 0.16) / 0.66
+        c.line([(cx - half, y + h * fy), (cx + half, y + h * fy)],
+               (150, 180, 200), 2)
+    c.rect(cx - 3, y + h * 0.08, 6, h * 0.10, (140, 40, 60))
+    for fx in (0.08, 0.86):
+        c.poly([(x + w * fx, y + h * 0.82), (x + w * (fx + 0.05),
+                y + h * 0.52), (x + w * (fx + 0.10), y + h * 0.82)],
+               (210, 220, 228))
+
+
+def scene_bitcoin(c, x, y, w, h):
+    sky(c, x, y, w, h, (30, 34, 52), (52, 58, 84))
+    pts = [(0.04, 0.18), (0.22, 0.26), (0.38, 0.20), (0.54, 0.44),
+           (0.68, 0.40), (0.82, 0.68), (0.96, 0.78)]
+    c.line([(x + w * px, y + h * py) for px, py in pts], RED, 3)
+    for px, py in pts:
+        c.ellipse(x + w * px - 3, y + h * py - 3, 6, 6, (255, 255, 255))
+    c.poly([(x + w * 0.96, y + h * 0.86), (x + w * 0.90, y + h * 0.72),
+            (x + w * 0.99, y + h * 0.70)], RED)
+    c.ellipse(x + w * 0.06, y + h * 0.52, 34, 34, (247, 147, 26))
+    c.text(x + w * 0.06 + 17, y + h * 0.52 + 7, "B", B(20),
+           (255, 255, 255), anchor="ma")
+    c.text(x + w * 0.40, y + h * 0.62, "$41.5k low", B(13),
+           (255, 170, 150))
+
+
+def scene_court(c, x, y, w, h):
+    sky(c, x, y, w, h, (196, 216, 238), (238, 244, 250))
+    c.poly([(x + w * 0.14, y + h * 0.30), (x + w * 0.5, y + h * 0.10),
+            (x + w * 0.86, y + h * 0.30)], (120, 128, 146))
+    c.rect(x + w * 0.16, y + h * 0.30, w * 0.68, h * 0.08, (150, 158, 176))
+    for i in range(5):
+        c.rect(x + w * (0.20 + i * 0.14), y + h * 0.38, w * 0.055,
+               h * 0.42, (236, 238, 242), outline=(170, 176, 190), width=1)
+    c.rect(x + w * 0.13, y + h * 0.80, w * 0.74, h * 0.07, (150, 158, 176))
+    c.rect(x, y + h * 0.90, w, h * 0.10, (110, 150, 110))
+    # clock showing the hour
+    cx, cy = x + w * 0.5, y + h * 0.24
+    c.ellipse(cx - 11, cy - 11, 22, 22, (255, 255, 255),
+              outline=(90, 98, 120), width=2)
+    c.line([(cx, cy), (cx, cy - 8)], INK, 2)
+    c.line([(cx, cy), (cx + 6, cy + 3)], RED, 2)
+
+
 SCENES = {
     "jet": scene_jet_boat, "tunnel": scene_tunnel, "papua": scene_papua,
     "shield": scene_shield, "leaflets": scene_leaflets, "chip": scene_chip,
     "tents": scene_tents, "virus": scene_virus, "ballot": scene_ballot,
     "heat": scene_heat, "gavel": scene_gavel, "satellite": scene_satellite,
-    "pause": scene_plane_pause,
+    "pause": scene_plane_pause, "mine": scene_mine,
+    "intercept": scene_intercept, "pylon": scene_pylon,
+    "forum": scene_forum, "bitcoin": scene_bitcoin, "court": scene_court,
 }
 
 
 # ------------------------------------------------------------------ data
 # (scene, place, status, status colour, headline, body, source)
 BIG = [
+    ("mine", "REKO DIQ, PAKISTAN", "TODAY 5 DEC", RED,
+     "Hostages seized at Reko Diq mine; rescue under way",
+     "Militants attacked Barrick's copper-gold camp early Saturday and "
+     "took hostages, including foreigners, the province confirmed. "
+     "Attackers claim 50+ dead; unverified.",
+     "Reuters / Dawn"),
+    ("ballot", "THE GAMBIA", "TODAY 5 DEC", TEAL,
+     "Gambia votes today: Barrow seeks a third term",
+     "1.146 million voters, seven candidates, polls 08:00-17:00 GMT, "
+     "ballots cast as marbles into drums. No result yet at cut-off.",
+     "Al Jazeera"),
     ("jet", "STRAIT OF HORMUZ", "REPORTED 5 DEC", RED,
      "US F-16 down near Hormuz; drone boat rescues pilot",
-     "Jet lost Friday off Oman; CENTCOM says pilot ejected and is in good "
-     "condition. Cause unknown: hit or mechanical failure.",
+     "Jet lost Friday off Oman; CENTCOM says the pilot ejected and is "
+     "in good condition. Cause unknown: hit or mechanical failure.",
      "CENTCOM / CNN / AP"),
-    ("tunnel", "FUJIAN, CHINA", "FIRST REPORTED 5 DEC", RED,
-     "Tunnel truck fire kills 26; toll confirmed Saturday",
-     "Truck burned at 23:50 Friday in the Jikeng tunnel, smoke trapping "
-     "cars behind it. 22 died at the scene, 4 in hospital.",
-     "CCTV / Reuters"),
-    ("papua", "PAPUA, INDONESIA", "ONGOING", (180, 90, 20),
-     "Papua riots: 62 dead, 11,111 displaced",
-     "Police toll Friday after a week of unrest over a dormitory attack "
-     "and false reports. 1,900 extra police deployed.",
-     "AP / Indonesian police"),
 ]
 
 SMALL = [
-    ("shield", "EUROPE / UKRAINE", "REPORTED 5 DEC", NAVY2,
-     "EU sanctions Russia, sends Ukraine \u20ac1.79bn",
-     "New measures Friday; money funds drones and air defence.",
-     "EU / Anadolu"),
-    ("leaflets", "HAVANA, CUBA", "REPORTED 5 DEC", NAVY2,
-     "Leaflet planes over Havana; Cuba cries violation",
-     "Friday flights demanded free elections; Diaz-Canel condemned them.",
-     "AP / AFP"),
-    ("chip", "UNITED STATES", "REPORTED 5 DEC", NAVY2,
-     "Nvidia delays filing amid probe of CEO Huang",
-     "Late-Friday SEC notice cites control weaknesses; shares fell ~8%.",
-     "Reuters / WSJ"),
-    ("tents", "GAZA", "ONGOING", (180, 90, 20),
-     "Floods swamp 22,500 tents; sites called disaster zones",
-     "Storm since 2 Dec; UN urges aid access to soaked camps.",
-     "Al Jazeera / UN"),
-    ("virus", "DR CONGO", "ONGOING", (150, 44, 60),
-     "Ebola: 12,550 cases, 6,209 deaths",
-     "WHO figures to 2 Dec; about half of confirmed patients have died.",
-     "WHO, reported 5 Dec"),
-    ("ballot", "THE GAMBIA", "TODAY 5 DEC", TEAL,
-     "Gambia votes today: Barrow seeks third term",
-     "1.146m voters, polls 08:00-17:00 GMT, marble ballots. No result yet.",
-     "Al Jazeera"),
-    ("heat", "AUSTRALIA", "TODAY 5 DEC", (200, 110, 20),
-     "High bushfire risk as heatwave grips southeast",
-     "Second hot day Saturday; inland towns forecast 39-44C.",
-     "Reuters / BOM"),
-    ("gavel", "MONTEVIDEO", "REPORTED 5 DEC", NAVY2,
-     "Mercosur rift: Lula warns, Milei takes the gavel",
-     "Friday clash over solo trade deals; chair passed to Argentina.",
-     "Reuters / MercoPress"),
-    ("satellite", "SPACE / CHINA", "CLAIM", (120, 60, 140),
-     "Sources say China fired satellite weapon at missile",
-     "October test details reported 5 Dec; intercept attempt, sources say.",
-     "Japan Times"),
+    ("intercept", "RIYADH, SAUDI ARABIA", "TODAY 5 DEC", RED,
+     "Saudis down Houthi missile aimed at Riyadh",
+     "Coalition destroyed the ballistic missile early Saturday.",
+     "Reuters / AFP"),
+    ("tunnel", "FUJIAN, CHINA", "FIRST REPORTED 5 DEC", RED,
+     "Tunnel truck fire kills 26; toll confirmed Saturday",
+     "Truck burned 23:50 Friday in Jikeng tunnel; smoke trapped cars.",
+     "CCTV / Reuters"),
+    ("papua", "PAPUA, INDONESIA", "ONGOING", (180, 90, 20),
+     "Papua riots: 62 dead, 11,111 displaced",
+     "Police toll Friday after a week of unrest; 1,900 extra police.",
+     "AP / Indonesian police"),
+    ("pylon", "UKRAINE", "TODAY 5 DEC", NAVY2,
+     "All-day power cuts across most of Ukraine today",
+     "Ukrenergo orders hourly outages after grid attacks.",
+     "Ukrenergo / UNN"),
+    ("forum", "DOHA, QATAR", "TODAY 5 DEC", TEAL,
+     "Doha Forum opens: 6,750 delegates, 126 countries",
+     "24th edition, 'Redefining Global Trust'; Guterres attends.",
+     "Qatar Tribune"),
+    ("bitcoin", "CRYPTO MARKETS", "REPORTED 5 DEC", (180, 90, 20),
+     "Bitcoin crashes through $50,000, low near $41,500",
+     "Worst week since 2022; slide deepened Saturday in Asia.",
+     "WSJ / CoinDesk"),
+    ("court", "FORT HOOD, TEXAS", "TODAY 5 DEC", NAVY2,
+     "First US military execution since 1961 set today",
+     "No stay Friday; Nidal Hasan faces firing squad 19:00 UTC.",
+     "AP / SCOTUS"),
     ("pause", "INDIA", "STARTS TODAY", TEAL,
      "SpiceJet pauses scheduled flights 5-10 Dec",
      "Charters only; cash crunch, fuel costs doubled. Resume 11 Dec.",
      "Times of India / NDTV"),
+    ("virus", "DR CONGO", "ONGOING", (150, 44, 60),
+     "Ebola: 12,550 cases, 6,209 deaths",
+     "WHO figures to 2 Dec; about half of confirmed patients died.",
+     "WHO, reported 5 Dec"),
+    ("tents", "GAZA", "ONGOING", (180, 90, 20),
+     "Floods swamp 22,500 tents; sites called disaster zones",
+     "Storm since 2 Dec; UN urges aid access to soaked camps.",
+     "Al Jazeera / UN"),
 ]
 
 NUMBERS = [
+    ("1.146m", "Gambian voters today"),
     ("26", "Fujian tunnel dead"),
     ("62", "Papua riot dead"),
-    ("11,111", "displaced in Papua"),
+    ("$41.5k", "Bitcoin Saturday low"),
+    ("6,750", "Doha Forum delegates"),
+    ("65 yrs", "since last US military execution"),
     ("22,500", "Gaza tents damaged"),
     ("12,550", "Ebola cases, DRC"),
-    ("\u20ac1.79bn", "EU funds for Ukraine"),
-    ("1.146m", "Gambian voters today"),
-    ("3.2%", "OECD 2026 growth"),
 ]
 
 TIMELINE = [
-    ("15:50 4th", "Fujian tunnel fire"),
-    ("23:22 4th", "Milei takes Mercosur chair"),
-    ("00:00 5th", "SpiceJet pause begins"),
-    ("02:47", "Papua toll in print"),
-    ("05:00", "THIS PAGE CUT-OFF"),
+    ("early", "Reko Diq hostages seized"),
+    ("early", "Riyadh missile downed"),
+    ("00:00", "SpiceJet pause begins"),
+    ("all day", "Ukraine power cuts"),
     ("08:00", "Gambia polls open"),
+    ("today", "Doha Forum opens"),
     ("17:00", "Gambia polls close"),
     ("19:00", "Fort Hood execution set"),
 ]
 
 AND_ALSO = [
-    ("SAROV", "5 dead in munitions blast at Russian nuclear centre Thu; "
-     "officials say radiation normal. Reuters"),
-    ("WASHINGTON", "Ex-adviser Bolton gets 6 months prison, $2.25m fine, "
-     "for keeping classified notes. AP"),
+    ("EUROPE / UKRAINE", "EU adopts new Russia sanctions Fri, sends "
+     "Ukraine \u20ac1.79bn for drones and air defence. EU"),
+    ("BOLIVIA", "Diesel-subsidy transport strike reaches day 6 today; "
+     "highway blockades, talks in Santa Cruz."),
+    ("AUSTRALIA", "Heat eases on coast Saturday after Friday 40C peak "
+     "and Sydney fire bans; inland still 39-44C. BOM"),
+    ("HAVANA, CUBA", "Leaflet planes demanded free elections Friday; "
+     "Diaz-Canel cried airspace violation. AP"),
+    ("UNITED STATES", "Nvidia delays filing amid probe of CEO Huang; "
+     "shares fell about 8% Friday. Reuters"),
+    ("MONTEVIDEO", "Mercosur rift: Lula warns over solo trade deals, "
+     "Milei took the gavel late Friday UTC. Reuters"),
+    ("SPACE / CHINA", "Sources say China fired a satellite weapon at a "
+     "missile in an October test; details reported 5 Dec. CLAIM"),
+    ("SAROV", "5 dead in munitions blast at Russian nuclear centre "
+     "Thu; officials say radiation normal. Reuters"),
+    ("WASHINGTON", "Ex-adviser Bolton gets 6 months prison, $2.25m "
+     "fine, for keeping classified notes. AP, Fri"),
     ("US JOBS", "Payrolls fell 6,000 in November vs expected gain; "
      "unemployment 4.0%. BLS, Fri"),
     ("DAVOS / PARIS", "Lagarde to chair World Economic Forum from Mar "
      "2027; OECD lifts 2026 growth to 3.2%. Fri"),
     ("MOSCOW", "Putin to skip Trump-hosted G20 in Florida 14-15 Dec; "
      "Lavrov to lead delegation. Tass"),
-    ("LONDON / PARIS", "Britain and France deny purported Macron-Burnham "
-     "call transcript; Russia summoned envoys. Xinhua"),
     ("HORMUZ CLAIM", "IRGC says 3 tankers hit mines, 2 turned back; "
      "unverified, no ships named. Reuters"),
-    ("HORMUZ", "CENTCOM: US destroyed 2nd Iranian sea drone suspected "
-     "of laying mines, Thu. Announced Fri"),
-    ("MUMBAI", "India raises repo rate 50bp to 6% to fight inflation. "
-     "RBI, Fri"),
-    ("SENKAKUS", "Japan scrambles jets after Russian frigate helicopter "
-     "flight, first in 10+ years. Kyodo, Fri"),
+    ("MUMBAI", "India raised repo rate 50bp to 6% Friday to fight "
+     "inflation. RBI"),
+    ("SENKAKUS", "Japan scrambled jets Friday after Russian frigate "
+     "helicopter flight, first in 10+ years. Kyodo"),
     ("TONGA", "Red alert as severe drought worsens across the Pacific "
      "kingdom. RNZ, 5 Dec"),
     ("GENEVA CHESS", "Sindarov leads Gukesh 5.5-3.5 after drawn game 9 "
      "Fri; Saturday is a rest day. FIDE"),
-    ("FORT HOOD", "Supreme Court won't halt Hasan execution; firing squad "
-     "set Sat 19:00 UTC. AP - SCHEDULED"),
     ("BRASILIA", "Court lets Discord livestreams resume for verified "
      "adults only, heavy fines. AFP"),
 ]
@@ -628,13 +778,14 @@ CONTINENTS = [
 ]
 
 PINS = [  # (x frac, y frac, label, label dx, label dy)
-    (0.62, 0.44, "Hormuz", 7, 2), (0.82, 0.36, "Fujian", 7, -9),
-    (0.90, 0.58, "Papua", -7, -16), (0.48, 0.30, "EU", -16, -9),
-    (0.16, 0.48, "Cuba", 7, -9), (0.11, 0.32, "US", 7, -9),
-    (0.57, 0.40, "Gaza", -32, -2), (0.51, 0.64, "DRC", 7, -9),
-    (0.42, 0.52, "Gambia", -42, -4), (0.88, 0.78, "Australia", -58, 4),
-    (0.27, 0.86, "Mercosur", 7, -9), (0.70, 0.50, "India", 7, -9),
-    (0.56, 0.18, "Sarov", 7, -9), (0.97, 0.66, "Tonga", -34, 4),
+    (0.68, 0.42, "Reko Diq", 7, -14), (0.42, 0.52, "Gambia", -42, -4),
+    (0.62, 0.44, "Hormuz", 7, 4), (0.60, 0.38, "Riyadh", -36, -16),
+    (0.82, 0.36, "Fujian", 7, -9), (0.90, 0.58, "Papua", -7, -16),
+    (0.52, 0.26, "Ukraine", 7, -9), (0.63, 0.50, "Doha", 7, 2),
+    (0.11, 0.32, "US", 7, -9), (0.70, 0.52, "India", 7, -9),
+    (0.51, 0.64, "DRC", 7, -9), (0.57, 0.40, "Gaza", -32, -2),
+    (0.24, 0.74, "Bolivia", 7, -9), (0.88, 0.78, "Australia", -58, 4),
+    (0.97, 0.66, "Tonga", -34, 4),
 ]
 
 
@@ -684,10 +835,10 @@ def render(path):
     c.rect(0, 96, W, 4, GOLD)
     c.text(18, 8, "THE WORLD IN ONE DAY", B(13), GOLD)
     c.text(16, 26, "SATURDAY 5 DECEMBER 2026", SER(41), (255, 255, 255))
-    c.text(18, 74, "Happened or first reported on 5 December, in any time "
-           "zone  ·  checked to 05:00 UTC", R(12.5), (198, 214, 240))
+    c.text(18, 74, "Gambia votes · hostages at Reko Diq · Riyadh missile downed · "
+           "F-16 pilot rescued  ·  checked to 05:00 UTC", R(12.5), (198, 214, 240))
     c.rect(872, 14, 134, 68, RED, radius=7)
-    c.text(939, 20, "27 STORIES", B(17), (255, 255, 255), anchor="ma")
+    c.text(939, 20, "31 STORIES", B(17), (255, 255, 255), anchor="ma")
     c.text(939, 44, "6 continents", B(12), (255, 220, 220), anchor="ma")
     c.text(939, 61, "13 illustrated", R(11), (255, 220, 220), anchor="ma")
 
@@ -741,18 +892,18 @@ def render(path):
     ax = 410
     c.rect(ax, my, W - ax - 10, 202, CARD, outline=LINE, width=1, radius=6)
     c.text(ax + 10, my + 7, "AND ALSO ON 5 DECEMBER", B(11.5), NAVY)
-    c.text(ax + W - ax - 20, my + 8, "14 more", R(9.5), MUTED, anchor="ra")
+    c.text(ax + W - ax - 20, my + 8, "18 more", R(9.5), MUTED, anchor="ra")
     col_w = (W - ax - 40) / 2
     for i, (place, text) in enumerate(AND_ALSO):
-        cx = ax + 10 + (i // 7) * (col_w + 10)
-        cy = my + 27 + (i % 7) * 25
-        c.text(cx, cy, place + "  ", B(8.5), RED)
-        pw = c.text_w(place + "  ", B(8.5))
-        lines = c.wrap(text, R(9), col_w - pw)
+        cx = ax + 10 + (i // 9) * (col_w + 10)
+        cy = my + 26 + (i % 9) * 19.5
+        c.text(cx, cy, place + "  ", B(8), RED)
+        pw = c.text_w(place + "  ", B(8))
+        lines = c.wrap(text, R(8.5), col_w - pw)
         rest = " ".join(lines[1:])
-        c.text(cx + pw, cy, lines[0], R(9), (52, 58, 70))
+        c.text(cx + pw, cy, lines[0], R(8.5), (52, 58, 70))
         if rest:
-            c.text(cx, cy + 11, c.wrap(rest, R(9), col_w)[0], R(9),
+            c.text(cx, cy + 9.5, c.wrap(rest, R(8.5), col_w)[0], R(8.5),
                    (52, 58, 70))
 
     # DATE CHECK
@@ -764,11 +915,11 @@ def render(path):
     checks = [
         "INCLUDED: happened or first reported on 5 Dec in some time zone; "
         "each card shows its status and the real event day.",
-        "CLAIMS are attributed in the headline (IRGC tankers, satellite "
+        "CLAIMS are attributed (Reko Diq death toll, IRGC tankers, satellite "
         "weapon). NOT YET at cut-off: Gambia result, Fort Hood execution.",
-        "LEFT OUT as earlier days: Kim Jong Un home 4 Dec, Kyiv mourning "
-        "for 2-3 Dec strikes, Maya tombs 3 Dec, WMO El Nino 3 Dec, "
-        "cheetah cubs 4 Dec.",
+        "LEFT OUT as earlier days: Mauritania boat deaths 1-2 Dec, Sydney "
+        "40C peak Fri, Kim Jong Un home 4 Dec, Maya tombs 3 Dec, WMO "
+        "El Nino 3 Dec, cheetah cubs 4 Dec.",
     ]
     cy = dy + 27
     for line in checks:

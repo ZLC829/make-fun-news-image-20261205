@@ -122,3 +122,32 @@ Claims are attributed in the headline itself, not only in the small print.
 - Four cheetah cubs born at Kuno on 4 Dec.
 - Gambia result and the Fort Hood execution had not happened at cut-off;
   both are labelled scheduled, with no outcome implied.
+
+## v2 additions, checked 2026-12-05 ~04:35 UTC
+- Riyadh: Saudi-led coalition said early Saturday it intercepted and
+  destroyed a Houthi ballistic missile towards the Riyadh region;
+  third straight night of attacks (Reuters/AFP, 5 Dec). TODAY.
+- Reko Diq, Balochistan: militants attacked Barrick copper-gold camp
+  early Saturday, took hostages incl. foreign nationals; provincial
+  govt confirmed, rescue operation under way (Reuters/Dawn/Al Jazeera,
+  5 Dec). BLF claims 50+ killed and 20+ hostages: UNVERIFIED claim.
+  Military official told Reuters 3-4 hostages, no civilian/foreign
+  casualties. TODAY, claims attributed.
+- Ukraine: Ukrenergo round-the-clock planned power cuts in most
+  regions on 5 Dec, hourly outages 0.5-3 groups, after grid attacks
+  (LB.ua/UNN, announced evening 4 Dec). TODAY.
+- Doha Forum: 24th edition opens 5-6 Dec, theme Redefining Global
+  Trust, 6,750 participants from 126 countries (Qatar Tribune/Gulf
+  Times). TODAY.
+- Bitcoin: fell below $50,000 Friday first time since Aug 2024
+  (WSJ); slide continued into Saturday in Asia, low about $41,541
+  early 5 Dec Beijing time, about $44,700 at 04:25 UTC. REPORTED 5 DEC.
+- Bolivia: transport strike over diesel subsidy entered day 6 on
+  5 Dec (began Mon 30 Nov), highway blockades, talks in Santa Cruz.
+  ONGOING.
+- NOT 5 Dec: Mauritania migrant boat 100+ dead was 1-2 Dec (IOM);
+  Sydney 40C peak and total fire bans were Friday 4 Dec, Saturday
+  cooler on coast. Do not date either to 5 Dec.
+- Leaderboard 12:28 CST: 4,747 submissions; top dev score 0.990958
+  (12-0-0), 38 entries above our v1 0.984921 (about rank 39).
+  Top entries lead with events dated 5 Dec itself.
