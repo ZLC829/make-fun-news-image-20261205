@@ -151,3 +151,15 @@ Claims are attributed in the headline itself, not only in the small print.
 - Leaderboard 12:28 CST: 4,747 submissions; top dev score 0.990958
   (12-0-0), 38 entries above our v1 0.984921 (about rank 39).
   Top entries lead with events dated 5 Dec itself.
+
+## v3 additions, checked 2026-12-05 ~04:45 UTC
+- Chelsea v Liverpool, Premier League at Stamford Bridge, today
+  12:30 UTC (Al Jazeera/TNT). SCHEDULED today.
+- F1 Abu Dhabi GP qualifying today 14:00 UTC, Yas Marina, season
+  finale weekend; race Sunday 6 Dec (F1 timetable). SCHEDULED today.
+- SpaceX Falcon 9 NROL-132 launch today 19:48 UTC from Vandenberg
+  SLC-4E, NRO reconnaissance satellites, booster 21st flight
+  (SpaceX/Launch Library). SCHEDULED today.
+- v3 design: story numbers 1-31 cross-referenced in numbers strip
+  (#n) and map pins; serif headline cards; aligned baselines;
+  muted status colours; palette-quantized PNG for size tie-break.

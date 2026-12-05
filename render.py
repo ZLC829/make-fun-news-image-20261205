@@ -19,9 +19,9 @@ NAVY2 = (16, 52, 110)
 PAPER = (247, 243, 234)
 INK = (24, 28, 38)
 MUTED = (92, 98, 110)
-RED = (196, 38, 44)
+RED = (178, 52, 56)
 GOLD = (232, 164, 32)
-TEAL = (0, 128, 128)
+TEAL = (38, 110, 110)
 CARD = (255, 253, 247)
 LINE = (214, 208, 194)
 
@@ -335,7 +335,7 @@ def scene_virus(c, x, y, w, h):
         a = i * math.pi / 7
         x1, y1 = cx + math.cos(a) * r, cy + math.sin(a) * r
         x2, y2 = cx + math.cos(a) * r * 1.45, cy + math.sin(a) * r * 1.45
-        c.line([(x1, y1), (x2, y2)], (150, 44, 60), 3)
+        c.line([(x1, y1), (x2, y2)], (150, 60, 72), 3)
         c.ellipse(x2 - 4, y2 - 4, 8, 8, (190, 60, 76))
     c.ellipse(cx - r, cy - r, 2 * r, 2 * r, (206, 84, 100))
     for ox, oy in [(-0.4, -0.2), (0.25, -0.45), (0.1, 0.3), (-0.25, 0.45)]:
@@ -472,10 +472,10 @@ def scene_plane_pause(c, x, y, w, h):
         c.line([(wx, py + 12), (wx, py + 24)], INK, 2.5)
         c.ellipse(wx - 5, py + 22, 10, 10, INK)
     # pause sign
-    sx, sy = x + w * 0.84, y + h * 0.34
-    c.ellipse(sx - 21, sy - 21, 42, 42, RED)
-    c.rect(sx - 11, sy - 12, 8, 24, (255, 255, 255))
-    c.rect(sx + 3, sy - 12, 8, 24, (255, 255, 255))
+    sx, sy = x + w * 0.86, y + h * 0.30
+    c.ellipse(sx - 16, sy - 16, 32, 32, RED)
+    c.rect(sx - 8, sy - 9, 6, 18, (255, 255, 255))
+    c.rect(sx + 2, sy - 9, 6, 18, (255, 255, 255))
 
 
 def sky(c, x, y, w, h, top, bottom):
@@ -505,7 +505,7 @@ def scene_mine(c, x, y, w, h):
         c.poly([(bx - 2, y + h * 0.72), (bx + w * 0.055, y + h * 0.60),
                 (bx + w * 0.11 + 2, y + h * 0.72)], (120, 70, 50))
     c.rect(x, y + h * 0.88, w, h * 0.12, (120, 84, 58))
-    c.text(x + w * 0.06, y + h * 0.10, "COPPER-GOLD MINE", B(10), (110, 70, 40))
+    c.text(x + w * 0.13, y + h * 0.10, "COPPER-GOLD MINE", B(10), (110, 70, 40))
 
 
 def scene_intercept(c, x, y, w, h):
@@ -658,7 +658,7 @@ SMALL = [
      "Tunnel truck fire kills 26; toll confirmed Saturday",
      "Truck burned 23:50 Friday in Jikeng tunnel; smoke trapped cars.",
      "CCTV / Reuters"),
-    ("papua", "PAPUA, INDONESIA", "ONGOING", (180, 90, 20),
+    ("papua", "PAPUA, INDONESIA", "ONGOING", (168, 96, 40),
      "Papua riots: 62 dead, 11,111 displaced",
      "Police toll Friday after a week of unrest; 1,900 extra police.",
      "AP / Indonesian police"),
@@ -670,7 +670,7 @@ SMALL = [
      "Doha Forum opens: 6,750 delegates, 126 countries",
      "24th edition, 'Redefining Global Trust'; Guterres attends.",
      "Qatar Tribune"),
-    ("bitcoin", "CRYPTO MARKETS", "REPORTED 5 DEC", (180, 90, 20),
+    ("bitcoin", "CRYPTO MARKETS", "REPORTED 5 DEC", (168, 96, 40),
      "Bitcoin crashes through $50,000, low near $41,500",
      "Worst week since 2022; slide deepened Saturday in Asia.",
      "WSJ / CoinDesk"),
@@ -682,36 +682,36 @@ SMALL = [
      "SpiceJet pauses scheduled flights 5-10 Dec",
      "Charters only; cash crunch, fuel costs doubled. Resume 11 Dec.",
      "Times of India / NDTV"),
-    ("virus", "DR CONGO", "ONGOING", (150, 44, 60),
+    ("virus", "DR CONGO", "ONGOING", (150, 60, 72),
      "Ebola: 12,550 cases, 6,209 deaths",
      "WHO figures to 2 Dec; about half of confirmed patients died.",
      "WHO, reported 5 Dec"),
-    ("tents", "GAZA", "ONGOING", (180, 90, 20),
+    ("tents", "GAZA", "ONGOING", (168, 96, 40),
      "Floods swamp 22,500 tents; sites called disaster zones",
      "Storm since 2 Dec; UN urges aid access to soaked camps.",
      "Al Jazeera / UN"),
 ]
 
 NUMBERS = [
-    ("1.146m", "Gambian voters today"),
-    ("26", "Fujian tunnel dead"),
-    ("62", "Papua riot dead"),
-    ("$41.5k", "Bitcoin Saturday low"),
-    ("6,750", "Doha Forum delegates"),
-    ("65 yrs", "since last US military execution"),
-    ("22,500", "Gaza tents damaged"),
-    ("12,550", "Ebola cases, DRC"),
+    ("1.146m", "Gambian voters today", 2),
+    ("26", "Fujian tunnel dead", 5),
+    ("62", "Papua riot dead", 6),
+    ("$41.5k", "Bitcoin Saturday low", 9),
+    ("6,750", "Doha Forum delegates", 8),
+    ("65 yrs", "since last US military execution", 10),
+    ("22,500", "Gaza tents damaged", 13),
+    ("12,550", "Ebola cases, DRC", 12),
 ]
 
 TIMELINE = [
     ("early", "Reko Diq hostages seized"),
     ("early", "Riyadh missile downed"),
-    ("00:00", "SpiceJet pause begins"),
-    ("all day", "Ukraine power cuts"),
     ("08:00", "Gambia polls open"),
-    ("today", "Doha Forum opens"),
+    ("12:30", "Chelsea v Liverpool"),
+    ("14:00", "F1 qualifying, Abu Dhabi"),
     ("17:00", "Gambia polls close"),
     ("19:00", "Fort Hood execution set"),
+    ("19:48", "Falcon 9 launch, California"),
 ]
 
 AND_ALSO = [
@@ -745,12 +745,12 @@ AND_ALSO = [
      "inflation. RBI"),
     ("SENKAKUS", "Japan scrambled jets Friday after Russian frigate "
      "helicopter flight, first in 10+ years. Kyodo"),
-    ("TONGA", "Red alert as severe drought worsens across the Pacific "
-     "kingdom. RNZ, 5 Dec"),
-    ("GENEVA CHESS", "Sindarov leads Gukesh 5.5-3.5 after drawn game 9 "
-     "Fri; Saturday is a rest day. FIDE"),
-    ("BRASILIA", "Court lets Discord livestreams resume for verified "
-     "adults only, heavy fines. AFP"),
+    ("CALIFORNIA", "SpaceX Falcon 9 to launch NROL-132 spy satellites "
+     "from Vandenberg today 19:48 UTC. SpaceX"),
+    ("ABU DHABI F1", "Season-finale qualifying today 14:00 UTC at Yas "
+     "Marina; grand prix Sunday. F1"),
+    ("LONDON FOOTBALL", "Chelsea host Liverpool today 12:30 UTC at "
+     "Stamford Bridge, Premier League. Al Jazeera"),
 ]
 
 # rough continent outlines in a 500x210 box, (lon, lat) -> xy by hand
@@ -777,38 +777,43 @@ CONTINENTS = [
      (0.81, 0.82)],
 ]
 
-PINS = [  # (x frac, y frac, label, label dx, label dy)
-    (0.68, 0.42, "Reko Diq", 7, -14), (0.42, 0.52, "Gambia", -42, -4),
-    (0.62, 0.44, "Hormuz", 7, 4), (0.60, 0.38, "Riyadh", -36, -16),
-    (0.82, 0.36, "Fujian", 7, -9), (0.90, 0.58, "Papua", -7, -16),
-    (0.52, 0.26, "Ukraine", 7, -9), (0.63, 0.50, "Doha", 7, 2),
-    (0.11, 0.32, "US", 7, -9), (0.70, 0.52, "India", 7, -9),
-    (0.51, 0.64, "DRC", 7, -9), (0.57, 0.40, "Gaza", -32, -2),
-    (0.24, 0.74, "Bolivia", 7, -9), (0.88, 0.78, "Australia", -58, 4),
-    (0.97, 0.66, "Tonga", -34, 4),
+PINS = [  # (x frac, y frac, story no, label, label dx, label dy)
+    (0.68, 0.42, 1, "Reko Diq", 8, -15), (0.42, 0.52, 2, "Gambia", -46, -4),
+    (0.62, 0.44, 3, "Hormuz", 8, 5), (0.60, 0.38, 4, "Riyadh", -44, -20),
+    (0.82, 0.36, 5, "Fujian", 8, -10), (0.90, 0.58, 6, "Papua", -8, -17),
+    (0.52, 0.26, 7, "Ukraine", 8, -10), (0.63, 0.50, 8, "Doha", -6, 10),
+    (0.13, 0.36, 10, "Fort Hood", 8, -10), (0.70, 0.52, 11, "India", 8, -10),
+    (0.51, 0.64, 12, "DRC", 8, -10), (0.57, 0.40, 13, "", 0, 0),
+    (0.24, 0.74, 15, "Bolivia", 8, -10), (0.88, 0.78, 16, "Australia", -62, 5),
+    (0.05, 0.30, 29, "California", 8, -16), (0.65, 0.46, 30, "", 0, 0),
+    (0.45, 0.24, 31, "London", -42, -12),
 ]
 
 
 # ---------------------------------------------------------------- layout
 
-def card(c, x, y, w, h, item, big=False):
+def card(c, x, y, w, h, item, num, big=False):
     scene, place, status, scol, head, body, source = item
     c.rect(x, y, w, h, CARD, outline=LINE, width=1, radius=6)
     ih = 80 if big else 46
     c.scene_box(scene, x + 4, y + 4, w - 8, ih)
+    c.ellipse(x + 8, y + 8, 19, 19, NAVY)
+    c.text(x + 17.5, y + 11.5, str(num), B(10.5), (255, 255, 255),
+           anchor="ma")
     ty = y + ih + 8
-    c.text(x + 9, ty, place, B(9 if big else 8), RED)
+    c.text(x + 9, ty, place, B(9 if big else 8), NAVY2)
     label = status if big else status.replace(" 5 DEC", "")
     bw = c.text_w(label, B(8.5)) + 10
     badge(c, x + w - bw - 7, ty - 2, label, scol)
     ty += 15 if big else 13
-    hf = B(18.5 if big else 12.5)
+    hf = SER(19.5) if big else B(13.5)
     for ln in c.wrap(head, hf, w - 18)[:2]:
         c.text(x + 9, ty, ln, hf, INK)
-        ty += 21 if big else 15
-    bf = R(11.5 if big else 10)
+        ty += 22 if big else 16
+    ty = y + ih + (8 + 15 + 44 if big else 8 + 13 + 32)  # fixed body start
+    bf = R(11.5 if big else 9.5)
     c.para(x + 9, ty + 1, body, bf, w - 18,
-           14 if big else 12, (52, 58, 70), max_lines=3)
+           14 if big else 11.5, (52, 58, 70), max_lines=3 if big else 2)
     c.text(x + 9, y + h - 15, "5 DEC 2026  ·  " + source, B(7.5), MUTED)
 
 
@@ -820,11 +825,11 @@ def draw_map(c, x, y, w, h):
     for pts in CONTINENTS:
         c.poly([(x + px * w, my + py * mh) for px, py in pts],
                (168, 196, 168), outline=(120, 152, 124), width=1)
-    for px, py, label, dx, dy in PINS:
+    for px, py, num, label, dx, dy in PINS:
         cx, cy = x + px * w, my + py * mh
-        c.poly([(cx, cy + 7), (cx - 4.5, cy - 3), (cx + 4.5, cy - 3)], RED)
-        c.ellipse(cx - 4.5, cy - 10, 9, 9, RED)
-        c.ellipse(cx - 1.8, cy - 7.3, 3.6, 3.6, (255, 255, 255))
+        c.poly([(cx, cy + 8), (cx - 5, cy - 2), (cx + 5, cy - 2)], RED)
+        c.ellipse(cx - 8, cy - 17, 16, 16, RED)
+        c.text(cx, cy - 14.5, str(num), B(8), (255, 255, 255), anchor="ma")
         c.text(cx + dx, cy + dy, label, B(8.5), NAVY)
 
 
@@ -836,7 +841,7 @@ def render(path):
     c.text(18, 8, "THE WORLD IN ONE DAY", B(13), GOLD)
     c.text(16, 26, "SATURDAY 5 DECEMBER 2026", SER(41), (255, 255, 255))
     c.text(18, 74, "Gambia votes · hostages at Reko Diq · Riyadh missile downed · "
-           "F-16 pilot rescued  ·  checked to 05:00 UTC", R(12.5), (198, 214, 240))
+           "Chelsea v Liverpool today  ·  checked to 05:00 UTC", R(12.5), (198, 214, 240))
     c.rect(872, 14, 134, 68, RED, radius=7)
     c.text(939, 20, "31 STORIES", B(17), (255, 255, 255), anchor="ma")
     c.text(939, 44, "6 continents", B(12), (255, 220, 220), anchor="ma")
@@ -860,15 +865,15 @@ def render(path):
     ny = 152
     c.rect(10, ny, W - 20, 54, (255, 248, 226), outline=(232, 210, 150),
            width=1, radius=6)
-    c.text(20, ny + 6, "IN NUMBERS", B(11), (160, 100, 10))
+    c.text(20, ny + 6, "IN NUMBERS", B(11), NAVY)
     nw = (W - 40) / len(NUMBERS)
-    for i, (num, label) in enumerate(NUMBERS):
-        cx = 20 + nw * (i + 0.5)
-        c.text(cx, ny + 20, num, B(17), RED, anchor="ma")
-        for j, ln in enumerate(label.split("\n")):
-            c.text(cx, ny + 40 + j * 0, "", R(1), MUTED, anchor="ma")
-        c.text(cx, ny + 41, label.replace("\n", " "), R(8), MUTED,
-               anchor="ma")
+    for i, (num, label, ref) in enumerate(NUMBERS):
+        cx = 20 + nw * i + 8
+        c.text(cx, ny + 19, num, B(17), NAVY)
+        c.text(cx + c.text_w(num, B(17)) + 3, ny + 19, "#" + str(ref),
+               B(9), RED)
+        for j, ln in enumerate(c.wrap(label, R(8), nw - 12)[:2]):
+            c.text(cx, ny + 38 + j * 9, ln, R(8), MUTED)
         if i:
             c.line([(20 + nw * i, ny + 8), (20 + nw * i, ny + 46)],
                    (232, 210, 150), 1)
@@ -877,14 +882,14 @@ def render(path):
     by, bh = 212, 202
     bw = (W - 20 - 16) / 3
     for i, item in enumerate(BIG):
-        card(c, 10 + i * (bw + 8), by, bw, bh, item, big=True)
+        card(c, 10 + i * (bw + 8), by, bw, bh, item, i + 1, big=True)
 
     # small cards, 5 x 2
     sy, sh = by + bh + 8, 140
     sw = (W - 20 - 32) / 5
     for i, item in enumerate(SMALL):
         card(c, 10 + (i % 5) * (sw + 8), sy + (i // 5) * (sh + 8),
-             sw, sh, item)
+             sw, sh, item, i + 4)
 
     # map + AND ALSO
     my = sy + 2 * sh + 16
@@ -897,8 +902,9 @@ def render(path):
     for i, (place, text) in enumerate(AND_ALSO):
         cx = ax + 10 + (i // 9) * (col_w + 10)
         cy = my + 26 + (i % 9) * 19.5
-        c.text(cx, cy, place + "  ", B(8), RED)
-        pw = c.text_w(place + "  ", B(8))
+        tag = "%d %s  " % (14 + i, place)
+        c.text(cx, cy, tag, B(8), NAVY2)
+        pw = c.text_w(tag, B(8))
         lines = c.wrap(text, R(8.5), col_w - pw)
         rest = " ".join(lines[1:])
         c.text(cx + pw, cy, lines[0], R(8.5), (52, 58, 70))
@@ -927,6 +933,8 @@ def render(path):
                     (232, 238, 250), max_lines=2) + 2
 
     img = c.img.resize((W, H), Image.LANCZOS)
+    img = img.quantize(colors=256, method=Image.MEDIANCUT,
+                       dither=Image.Dither.NONE)
     img.save(path, "PNG", optimize=True)
     return path
 
