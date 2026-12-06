@@ -645,16 +645,17 @@ SCENES = {
 # (scene, place, status, status colour, headline, body, source)
 BIG = [
     ("mine", "REKO DIQ, PAKISTAN", "TODAY 5 DEC", RED,
-     "Hostages seized at Reko Diq mine; rescue under way",
-     "Militants attacked Barrick's copper-gold camp early Saturday and "
-     "took hostages, including foreigners, the province confirmed. "
-     "Attackers claim 50+ dead; unverified.",
-     "Reuters / Dawn"),
+     "Reko Diq siege ends: 8 hostages dead at mine camp",
+     "Attack on Barrick's copper-gold camp ended Saturday night: "
+     "8 hostages killed (1 Australian, 2 South African, 5 Pakistani), "
+     "7 attackers and 1 soldier dead, 1,000+ staff evacuated.",
+     "Dawn / Al Jazeera / AP"),
     ("ballot", "THE GAMBIA", "TODAY 5 DEC", TEAL,
-     "Gambia votes today: Barrow seeks a third term",
-     "1.146 million voters, seven candidates, polls 08:00-17:00 GMT, "
-     "ballots cast as marbles into drums. No result yet at cut-off.",
-     "Al Jazeera"),
+     "Gambia counts votes; Barrow seeks a third term",
+     "1.146 million voters, seven candidates, marble ballots in drums. "
+     "Polls closed 17:00 GMT, counting under way; official result "
+     "expected Sunday.",
+     "Al Jazeera / AP"),
     ("jet", "STRAIT OF HORMUZ", "REPORTED 5 DEC", RED,
      "US F-16 down near Hormuz; drone boat rescues pilot",
      "Jet lost Friday off Oman; CENTCOM says the pilot ejected and is "
@@ -665,32 +666,32 @@ BIG = [
 SMALL = [
     ("intercept", "RIYADH, SAUDI ARABIA", "TODAY 5 DEC", RED,
      "Saudis down Houthi missile aimed at Riyadh",
-     "Coalition destroyed the ballistic missile early Saturday.",
+     "Missile downed early Saturday; Farasan port later hit.",
      "Reuters / AFP"),
     ("tunnel", "FUJIAN, CHINA", "FIRST REPORTED 5 DEC", RED,
      "Tunnel truck fire kills 26; toll confirmed Saturday",
      "Truck burned 23:50 Friday in Jikeng tunnel; smoke trapped cars.",
      "CCTV / Reuters"),
     ("papua", "PAPUA, INDONESIA", "ONGOING", (180, 90, 20),
-     "Papua riots: 62 dead, 11,111 displaced",
-     "Police toll Friday after a week of unrest; 1,900 extra police.",
+     "Papua riots: 64 dead, 11,111 displaced",
+     "62 in Papua, 2 in Kendari, police said Friday; 1,900 extra police.",
      "AP / Indonesian police"),
     ("pylon", "UKRAINE", "TODAY 5 DEC", NAVY2,
-     "All-day power cuts across most of Ukraine today",
-     "Ukrenergo orders hourly outages after grid attacks.",
-     "Ukrenergo / UNN"),
+     "Russian strikes kill 12; Ukraine cuts power all day",
+     "123 drones, 25 cruise missiles; hourly outages in most regions.",
+     "Reuters / Ukrenergo"),
     ("forum", "DOHA, QATAR", "TODAY 5 DEC", TEAL,
      "Doha Forum opens: 6,750 delegates, 126 countries",
      "24th edition, 'Redefining Global Trust'; Guterres attends.",
      "Qatar Tribune"),
     ("bitcoin", "CRYPTO MARKETS", "REPORTED 5 DEC", (180, 90, 20),
-     "Bitcoin crashes through $50,000, low near $41,500",
-     "Worst week since 2022; slide deepened Saturday in Asia.",
+     "Bitcoin closes near $43,000 after crash",
+     "Down about 5% Saturday, low near $40,800; worst week since 2022.",
      "WSJ / CoinDesk"),
     ("court", "FORT HOOD, TEXAS", "TODAY 5 DEC", NAVY2,
-     "First US military execution since 1961 set today",
-     "No stay Friday; Nidal Hasan faces firing squad 19:00 UTC.",
-     "AP / SCOTUS"),
+     "First US military execution since 1961 carried out",
+     "Nidal Hasan executed by firing squad Saturday, declared dead 19:17 UTC.",
+     "AP"),
     ("pause", "INDIA", "STARTS TODAY", TEAL,
      "SpiceJet pauses scheduled flights 5-10 Dec",
      "Charters only; cash crunch, fuel costs doubled. Resume 11 Dec.",
@@ -706,10 +707,10 @@ SMALL = [
 ]
 
 NUMBERS = [
-    ("1.146m", "Gambian voters today"),
+    ("1.146m", "Gambian voters, counting"),
     ("26", "Fujian tunnel dead"),
-    ("62", "Papua riot dead"),
-    ("$41.5k", "Bitcoin Saturday low"),
+    ("64", "Papua riot dead"),
+    ("$43k", "Bitcoin Saturday close"),
     ("6,750", "Doha Forum delegates"),
     ("65 yrs", "since last US military execution"),
     ("22,500", "Gaza tents damaged"),
@@ -717,14 +718,14 @@ NUMBERS = [
 ]
 
 TIMELINE = [
-    ("early", "Reko Diq hostages seized"),
+    ("early", "Reko Diq camp attacked"),
     ("early", "Riyadh missile downed"),
-    ("00:00", "SpiceJet pause begins"),
     ("all day", "Ukraine power cuts"),
-    ("08:00", "Gambia polls open"),
-    ("today", "Doha Forum opens"),
-    ("17:00", "Gambia polls close"),
-    ("19:00", "Fort Hood execution set"),
+    ("12:30", "Chelsea 3-0 Liverpool"),
+    ("14:00", "Hadjar F1 pole"),
+    ("17:00", "Gambia counting"),
+    ("19:17", "Fort Hood execution"),
+    ("21:00", "Falcon 9 launch"),
 ]
 
 AND_ALSO = [
@@ -758,12 +759,12 @@ AND_ALSO = [
      "inflation. RBI"),
     ("SENKAKUS", "Japan scrambled jets Friday after Russian frigate "
      "helicopter flight, first in 10+ years. Kyodo"),
-    ("TONGA", "Red alert as severe drought worsens across the Pacific "
-     "kingdom. RNZ, 5 Dec"),
-    ("GENEVA CHESS", "Sindarov leads Gukesh 5.5-3.5 after drawn game 9 "
-     "Fri; Saturday is a rest day. FIDE"),
-    ("BRASILIA", "Court lets Discord livestreams resume for verified "
-     "adults only, heavy fines. AFP"),
+    ("LONDON", "Chelsea beat Liverpool 3-0 Saturday; Hadjar took "
+     "first F1 pole in Abu Dhabi. BBC / F1"),
+    ("CALIFORNIA", "Falcon 9 launched NRO satellites 21:00 UTC "
+     "Saturday; booster recovered. Spaceflight Now"),
+    ("EUROPE FOOTBALL", "Seven teams qualified Saturday for 2027 "
+     "Women's World Cup in Brazil. UEFA"),
 ]
 
 # rough continent outlines in a 500x210 box, (lon, lat) -> xy by hand
@@ -848,8 +849,8 @@ def render(path):
     c.rect(0, 96, W, 4, GOLD)
     c.text(18, 8, "THE WORLD IN ONE DAY", B(13), GOLD)
     c.text(16, 26, "SATURDAY 5 DECEMBER 2026", SER(41), (255, 255, 255))
-    c.text(18, 74, "Gambia votes · hostages at Reko Diq · Riyadh missile downed · "
-           "F-16 pilot rescued  ·  checked to 05:00 UTC", R(12.5), (198, 214, 240))
+    c.text(18, 74, "Reko Diq siege ends, 8 hostages dead · Gambia counting · "
+           "Fort Hood execution  ·  full day checked", R(12.5), (198, 214, 240))
     c.rect(872, 14, 134, 68, RED, radius=7)
     c.text(939, 20, "31 STORIES", B(17), (255, 255, 255), anchor="ma")
     c.text(939, 44, "6 continents", B(12), (255, 220, 220), anchor="ma")
@@ -928,8 +929,8 @@ def render(path):
     checks = [
         "INCLUDED: happened or first reported on 5 Dec in some time zone; "
         "each card shows its status and the real event day.",
-        "CLAIMS are attributed (Reko Diq death toll, IRGC tankers, satellite "
-        "weapon). NOT YET at cut-off: Gambia result, Fort Hood execution.",
+        "CLAIMS are attributed (IRGC tankers, satellite "
+        "weapon). Gambia official result still pending at day end.",
         "LEFT OUT as earlier days: Mauritania boat deaths 1-2 Dec, Sydney "
         "40C peak Fri, Kim Jong Un home 4 Dec, Maya tombs 3 Dec, WMO "
         "El Nino 3 Dec, cheetah cubs 4 Dec.",

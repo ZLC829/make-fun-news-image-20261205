@@ -186,3 +186,10 @@ Claims are attributed in the headline itself, not only in the small print.
   session with the built-in image tool as three flat-vector sheets
   (navy/gold/red, no text, no realistic faces), sliced into assets/.
   render.py pastes them cover-cropped; entry.png 831,737 bytes.
+
+## Full-day generated variant, 2026-12-06
+- User chose: generated illustrations + full-day results, one submission.
+- Reko Diq siege ended, 8 hostages dead; Gambia counting, result pending;
+  Fort Hood executed 19:17 UTC; Farasan port hit; Papua 64; Ukraine
+  strikes 12 dead; Bitcoin close ~$43k; Chelsea 3-0, Hadjar pole,
+  Falcon 9 21:00 UTC, UEFA 7 qualified replace Tonga/chess/Discord.
